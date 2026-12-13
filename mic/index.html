@@ -8,6 +8,13 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      // Kevin's own visits: open any page once with ?me=off to stop counting
+      // this browser (?me=on undoes it). Keeps the digest to real prospects.
+      try {
+        if (/[?&]me=off/.test(location.search)) localStorage.setItem('am_me', '1');
+        if (/[?&]me=on/.test(location.search)) localStorage.removeItem('am_me');
+        if (localStorage.getItem('am_me')) window['ga-disable-G-BGLLGR4NDW'] = true;
+      } catch (e) {}
 
       gtag('config', 'G-BGLLGR4NDW');
     </script>
